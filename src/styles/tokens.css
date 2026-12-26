@@ -1,0 +1,49 @@
+/*
+ * Colours and type come from the Y2Kenn brand guidelines, v1.0.
+ *
+ * Breakpoints: 768px spacing, 900px two columns, 1000px full navigation.
+ * Pinned scenes also need 620px of height. That query is WIDE in lib/gsap.js.
+ */
+:root {
+  /* Colour */
+  --black: #000;
+  --white: #fff;
+  --pink: #ff209c;
+  --cyan: #21d9ed;
+  --mist: #f0f1f4;
+  --ice: #e1f7fb;
+  --grey: #55585f;
+  --grey-light: #c9ccd3;
+
+  /* Type */
+  --display: "Syne", "Arial Black", sans-serif;
+  --body: "Space Grotesk Variable", "Helvetica Neue", arial, sans-serif;
+  --mono: "Space Mono", ui-monospace, menlo, monospace;
+  --text-small: 15px;
+  --text-large: clamp(1.1rem, 1.4vw, 1.2rem);
+  --leading-large: 1.5;
+
+  /* Lines */
+  --hairline: 1px solid var(--grey-light);
+  --rail: 2px;
+
+  /* Space */
+  --container: 1280px;
+  --gutter: 20px;
+  --section: 56px;
+  --header: 64px;
+  --header-step: 16px;
+
+  /* Every angle on the site is 45 degrees. This is how far a corner is cut. */
+  --cut: 24px;
+
+  /* Where the container starts, for full-width blocks that line up with it. */
+  --edge: max(var(--gutter), calc((100vw - var(--container)) / 2));
+
+  @media (width >= 768px) {
+    --gutter: 32px;
+    --section: 88px;
+    --header: 76px;
+    --cut: 32px;
+  }
+}

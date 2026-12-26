@@ -1,0 +1,30 @@
+/**
+ * A requirement is either a villager key ("kenn": you've met them) or a
+ * "villager:topic" pair (you've heard that specific topic).
+ */
+export function meetsRequirement(req, progress) {
+  return req.includes(":")
+    ? progress.heard.includes(req)
+    : progress.met.includes(req);
+}
+
+export function isTopicUnlocked(topic, progress) {
+  return (topic.requires || []).every((req) =>
+    meetsRequirement(req, progress),
+  );
+}
+
+
+export function availableTopics(personKey, people, progress) {
+  return (people[personKey]?.topics || []).filter(
+    (topic) =>
+      isTopicUnlocked(topic, progress) &&
+      (!topic.finale || finaleUnlocked(progress, people)),
+  );
+}
+
+export function hasNewTopics(personKey, people, progress) {
+  return availableTopics(personKey, people, progress).some(
+    (topic) => !progress.heard.includes(`${personKey}:${topic.id}`),
+  );
+}

@@ -1,0 +1,50 @@
+.code {
+  --columns: minmax(0, 4fr) minmax(0, 8fr);
+
+  padding-block: var(--section);
+
+  p {
+    max-width: 44ch;
+    margin: 12px 0 20px;
+  }
+
+  figure {
+    min-width: 0;
+  }
+
+  figcaption {
+    padding: 14px 20px 0;
+    color: #c3c6cd;
+    font: 400 14px / 1.4 var(--mono);
+    overflow-wrap: anywhere;
+  }
+
+  pre {
+    overflow: auto;
+    max-height: 480px;
+    padding: 16px 20px 32px;
+    font: 400 14px / 1.65 var(--mono);
+    tab-size: 2;
+
+    &:focus-visible {
+      outline-color: var(--cyan);
+      outline-offset: -3px;
+    }
+  }
+
+  code {
+    font: inherit;
+  }
+}
+
+.token-comment {
+  color: #c3c6cd;
+}
+
+.token-string {
+  color: var(--cyan);
+}
+
+.token-keyword {
+  color: #ff6cbc;
+}

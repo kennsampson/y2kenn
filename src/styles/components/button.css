@@ -1,0 +1,143 @@
+.btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 0;
+  background: none;
+  font-size: var(--text-small);
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.btn-black {
+  --fill: var(--black);
+
+  color: var(--white);
+}
+
+.btn-pink {
+  --fill: var(--pink);
+
+  color: var(--black);
+}
+
+.btn-line {
+  --fill: var(--ice);
+
+  color: var(--black);
+}
+
+/* On a tinted block the quiet button turns white. */
+:is(.band, .card) .btn-line {
+  --fill: var(--white);
+}
+
+.btn-white {
+  --fill: var(--white);
+
+  color: var(--black);
+}
+
+/* The shape is a layer of its own, so the focus ring is never clipped. */
+.btn-clip {
+  position: absolute;
+  overflow: hidden;
+  inset: 0;
+  background: var(--fill);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    0 100%
+  );
+}
+
+@supports (clip-path: shape(from 0 0, line to 1px 1px, close)) {
+  .btn-clip {
+    clip-path: shape(
+      from 6px 0,
+      hline to calc(100% - 6px),
+      curve to 100% 6px with 100% 0,
+      vline to calc(100% - 16px),
+      curve to calc(100% - 3px) calc(100% - 9px) with 100% calc(100% - 12px),
+      line to calc(100% - 9px) calc(100% - 3px),
+      curve to calc(100% - 16px) 100% with calc(100% - 12px) 100%,
+      hline to 6px,
+      curve to 0 calc(100% - 6px) with 0 100%,
+      vline to 6px,
+      curve to 6px 0 with 0 0,
+      close
+    );
+  }
+}
+
+/* GSAP slides the fill and swaps the arrows. See Button in ui.jsx. */
+.btn-fill {
+  position: absolute;
+  inset: 0 -44px;
+  clip-path: polygon(0 0, calc(100% - 44px) 0, 100% 100%, 0 100%);
+  transform: translateX(-112%);
+}
+
+.btn-label {
+  position: relative;
+}
+
+.btn-arrow {
+  position: relative;
+  overflow: hidden;
+  flex: none;
+  width: 14px;
+  height: 14px;
+
+  > span {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* Links within the site point right. Outbound links point up and right. */
+  &.inward {
+    transform: rotate(45deg);
+  }
+}
+
+.arrow-b {
+  transform: translate(-130%, 130%);
+}
+
+/* Plain hover states for when motion is off. */
+[data-motion="off"] {
+  .btn:is(:hover, :focus-visible) {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .btn-black:hover {
+    --fill: var(--pink);
+
+    color: var(--black);
+  }
+
+  .btn-pink:hover,
+  .btn-line:hover {
+    --fill: var(--black);
+
+    color: var(--white);
+  }
+
+  .btn-white:hover {
+    --fill: var(--cyan);
+  }
+}

@@ -1,0 +1,47 @@
+.rails-band {
+  padding: clamp(24px, 4vw, 56px);
+
+  p {
+    max-width: 62ch;
+    margin-top: 12px;
+  }
+}
+
+.rails {
+  width: 100%;
+  margin-top: 40px;
+}
+
+.rails-wide {
+  display: none;
+
+  @media (width >= 900px) {
+    display: block;
+  }
+}
+
+.rails-tall {
+  max-width: 420px;
+
+  @media (width >= 900px) {
+    display: none;
+  }
+}
+
+.rail-a {
+  fill: var(--white);
+  font: 600 24px var(--body);
+
+  .rails-tall & {
+    font-size: 19px;
+  }
+}
+
+.rail-b {
+  fill: rgb(255 255 255 / 82%);
+  font: 400 18px var(--body);
+
+  .rails-tall & {
+    font-size: 15px;
+  }
+}

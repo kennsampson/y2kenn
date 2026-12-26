@@ -1,0 +1,6 @@
+# Generated, or not ours to reformat
+assets
+dist
+public
+src/content/code
+package-lock.json

@@ -1,0 +1,34 @@
+/* Later layers win, whatever the specificity. */
+@layer base, layout, components, pages;
+
+/* Foundations */
+@import url("./tokens.css") layer(base);
+@import url("./base.css") layer(base);
+@import url("./layout.css") layer(layout);
+@import url("./shapes.css") layer(layout);
+
+/* Components */
+@import url("./components/button.css") layer(components);
+@import url("./components/header.css") layer(components);
+@import url("./components/band.css") layer(components);
+@import url("./components/card.css") layer(components);
+@import url("./components/footer.css") layer(components);
+@import url("./components/wipe.css") layer(components);
+@import url("./components/frames.css") layer(components);
+@import url("./components/platform-rails.css") layer(components);
+@import url("./components/builds.css") layer(components);
+@import url("./components/progress-line.css") layer(components);
+@import url("./components/timeline.css") layer(components);
+@import url("./components/demo.css") layer(components);
+@import url("./components/code.css") layer(components);
+
+/* Pages */
+@import url("./pages/home.css") layer(pages);
+@import url("./pages/work.css") layer(pages);
+@import url("./pages/case-study.css") layer(pages);
+@import url("./pages/projects.css") layer(pages);
+@import url("./pages/exp.css") layer(pages);
+@import url("./pages/resume.css") layer(pages);
+@import url("./pages/about.css") layer(pages);
+@import url("./pages/contact.css") layer(pages);
+@import url("./pages/not-found.css") layer(pages);

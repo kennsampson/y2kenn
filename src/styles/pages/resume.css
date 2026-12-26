@@ -1,0 +1,42 @@
+.resume-head {
+  --columns: 8fr 4fr;
+  --gap: 32px;
+
+  @media (width >= 900px) {
+    align-items: end;
+  }
+}
+
+.resume-side {
+  p {
+    max-width: 40ch;
+  }
+
+  .btns {
+    margin-top: 20px;
+  }
+}
+
+.resume-more {
+  --columns: 8fr 4fr;
+  --gap-wide: 40px;
+
+  .spec-list {
+    --term: 120px;
+
+    padding-inline: 18px;
+    border: 0;
+
+    @media (width >= 900px) {
+      --term: 180px;
+    }
+
+    > div:last-child {
+      border: 0;
+    }
+  }
+
+  p {
+    padding-left: 18px;
+  }
+}

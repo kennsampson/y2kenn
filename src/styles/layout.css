@@ -1,0 +1,126 @@
+.wrap {
+  width: 100%;
+  max-width: calc(var(--container) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.page {
+  overflow-x: clip;
+}
+
+.section {
+  padding-block: var(--section);
+}
+
+/* One column, then two. Set --columns, --gap and --gap-wide where it is used. */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap, 40px);
+
+  @media (width >= 900px) {
+    grid-template-columns: var(--columns);
+    gap: var(--gap-wide, 64px);
+  }
+}
+
+/* Term and description rows. */
+.spec-list {
+  border-top: var(--hairline);
+
+  > div {
+    display: grid;
+    grid-template-columns: var(--term, 120px) 1fr;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: var(--hairline);
+  }
+}
+
+.lede {
+  max-width: 56ch;
+  margin-top: 14px;
+  font-size: var(--text-large);
+  line-height: var(--leading-large);
+}
+
+.tag {
+  display: inline-block;
+  padding: 2px 10px;
+  background: var(--cyan);
+  font-size: var(--text-small);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Fills its positioned parent. */
+.cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* A filled block. Its shape is in shapes.css. */
+.panel {
+  background: var(--ice);
+}
+
+/* Small wide capitals, the one place the display face is used. */
+.label {
+  font: 800 13px / 1.2 var(--display);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.tone-pink {
+  background: var(--pink);
+  color: var(--black);
+}
+
+.tone-cyan {
+  background: var(--cyan);
+  color: var(--black);
+}
+
+.tone-white {
+  background: var(--white);
+  color: var(--black);
+}
+
+.tone-black {
+  background: var(--black);
+  color: var(--white);
+}
+
+.arrow {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+
+/* Screen readers only. */
+.sr {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: absolute;
+  z-index: 100;
+  top: -80px;
+  left: 12px;
+  padding: 12px 20px;
+  background: var(--black);
+  color: var(--white);
+
+  &:focus {
+    top: 12px;
+  }
+}

@@ -1,0 +1,33 @@
+/* Cards for the custom store features. */
+.build {
+  display: flex;
+  flex-direction: column;
+
+  > div {
+    margin-top: auto;
+    padding: 24px;
+  }
+
+  > svg {
+    width: calc(100% - 48px);
+    margin: 24px 24px 0;
+  }
+
+  p {
+    max-width: 52ch;
+    margin-top: 8px;
+  }
+}
+
+.build > img {
+  width: 100%;
+}
+
+/* Labels inside the illustrations. */
+.g-text {
+  font: 700 24px var(--body);
+}
+
+.g-small {
+  font: 700 19px var(--body);
+}

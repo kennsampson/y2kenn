@@ -1,0 +1,121 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  scroll-padding-top: calc(var(--header) + 16px);
+  text-size-adjust: 100%;
+}
+
+body {
+  overflow-x: clip;
+  background: var(--white);
+  color: var(--black);
+  font: 400 17px / 1.55 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+dt {
+  font-weight: 700;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+button {
+  border-radius: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+h2 {
+  font-size: clamp(1.4rem, 2vw, 1.75rem);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+h3 {
+  font-size: 1.125rem;
+  line-height: 1.3;
+}
+
+::selection {
+  background: var(--pink);
+  color: var(--black);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Short pages still put the footer at the bottom of the screen. */
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
+main {
+  flex: 1;
+}
+
+/* Two-tone ring, so it shows on white, pink and cyan. Dark areas swap the tones. */
+:focus-visible {
+  outline: 3px solid var(--black);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--cyan);
+}
+
+:is(.menu, .code, .play) :focus-visible {
+  outline-color: var(--cyan);
+  box-shadow: 0 0 0 3px var(--black);
+}
+
+/* Page changes move focus to the heading. It is not a control, so no ring. */
+:is(h1, h2, main):focus {
+  outline: none;
+  box-shadow: none;
+}

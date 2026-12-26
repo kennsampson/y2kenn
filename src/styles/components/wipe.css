@@ -1,0 +1,29 @@
+/* Page transition. See Wipe.jsx. */
+.wipe {
+  position: fixed;
+  z-index: 90;
+  overflow: hidden;
+  inset: 0;
+  visibility: hidden;
+}
+
+/* Edges lean at 45 degrees, so the overhang is the height of the screen. */
+.wipe-panel {
+  position: absolute;
+  inset: 0 -100vh;
+  clip-path: polygon(100vh 0, 100% 0, calc(100% - 100vh) 100%, 0 100%);
+  transform: translateX(-115%);
+}
+
+.wipe-label {
+  position: absolute;
+  display: grid;
+  overflow: hidden;
+  height: 3rem;
+  margin: auto;
+  inset: 0;
+  color: var(--white);
+  font-size: 1.5rem;
+  font-weight: 600;
+  place-items: center;
+}

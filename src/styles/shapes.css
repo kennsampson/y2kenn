@@ -1,0 +1,138 @@
+/*
+ * Every cut on the site is 45 degrees with a soft bend at each end. Browsers
+ * without shape() get the same cuts with hard corners.
+ */
+
+/* Bottom right corner cut. */
+.panel {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - var(--cut)),
+    calc(100% - var(--cut)) 100%,
+    0 100%
+  );
+}
+
+/* Top right corner cut. */
+.card,
+.door,
+.bar {
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--cut)) 0,
+    100% var(--cut),
+    100% 100%,
+    0 100%
+  );
+}
+
+/* Runs off the left of the screen. */
+.band-shape {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - var(--cut)),
+    calc(100% - var(--cut)) 100%,
+    0 100%
+  );
+}
+
+.hero-shape {
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--cut)) 0,
+    100% var(--cut),
+    100% 100%,
+    0 100%
+  );
+}
+
+@supports (clip-path: shape(from 0 0, line to 1px 1px, close)) {
+  .panel {
+    clip-path: shape(
+      from 10px 0,
+      hline to calc(100% - 10px),
+      curve to 100% 10px with 100% 0,
+      vline to calc(100% - var(--cut) - 12px),
+      curve to calc(100% - 8px) calc(100% - var(--cut) + 8px) with 100%
+        calc(100% - var(--cut)),
+      line to calc(100% - var(--cut) + 8px) calc(100% - 8px),
+      curve to calc(100% - var(--cut) - 12px) 100% with calc(100% - var(--cut))
+        100%,
+      hline to 10px,
+      curve to 0 calc(100% - 10px) with 0 100%,
+      vline to 10px,
+      curve to 10px 0 with 0 0,
+      close
+    );
+  }
+
+  .card,
+  .door,
+  .bar {
+    clip-path: shape(
+      from 10px 0,
+      hline to calc(100% - var(--cut) - 12px),
+      curve to calc(100% - var(--cut) + 8px) 8px with calc(100% - var(--cut)) 0,
+      line to calc(100% - 8px) calc(var(--cut) - 8px),
+      curve to 100% calc(var(--cut) + 12px) with 100% var(--cut),
+      vline to calc(100% - 10px),
+      curve to calc(100% - 10px) 100% with 100% 100%,
+      hline to 10px,
+      curve to 0 calc(100% - 10px) with 0 100%,
+      vline to 10px,
+      curve to 10px 0 with 0 0,
+      close
+    );
+  }
+
+  .band-shape {
+    clip-path: shape(
+      from 0 0,
+      hline to 100%,
+      vline to calc(100% - var(--cut) - 12px),
+      curve to calc(100% - 8px) calc(100% - var(--cut) + 8px) with 100%
+        calc(100% - var(--cut)),
+      line to calc(100% - var(--cut) + 8px) calc(100% - 8px),
+      curve to calc(100% - var(--cut) - 12px) 100% with calc(100% - var(--cut))
+        100%,
+      hline to 0,
+      close
+    );
+  }
+
+  .hero-shape {
+    clip-path: shape(
+      from 0 0,
+      hline to calc(100% - var(--cut) - 12px),
+      curve to calc(100% - var(--cut) + 8px) 8px with calc(100% - var(--cut)) 0,
+      line to calc(100% - 8px) calc(var(--cut) - 8px),
+      curve to 100% calc(var(--cut) + 12px) with 100% var(--cut),
+      vline to 100%,
+      hline to 0,
+      close
+    );
+
+    /* The news block is cut out of the same piece, with a slot between them. */
+    @media (width >= 1000px) {
+      clip-path: shape(
+        from 0 0,
+        hline to calc(100% - 400px),
+        curve to calc(100% - 370px) 10px with calc(100% - 380px) 0,
+        line to calc(100% - 290px) 90px,
+        arc to calc(100% - 281.5px) 81.5px of 6px ccw,
+        line to calc(100% - 317px) 46px,
+        curve to calc(100% - 308px) 32px with calc(100% - 331px) 32px,
+        hline to calc(100% - 82px),
+        curve to calc(100% - 54px) 42px with calc(100% - 64px) 32px,
+        line to calc(100% - 10px) 86px,
+        curve to 100% 114px with 100% 96px,
+        vline to calc(100% - 12px),
+        curve to calc(100% - 12px) 100% with 100% 100%,
+        hline to 0,
+        close
+      );
+    }
+  }
+}

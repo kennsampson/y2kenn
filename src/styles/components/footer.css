@@ -1,0 +1,82 @@
+.footer-contact {
+  --columns: 1fr auto;
+  --gap: 20px;
+
+  align-items: center;
+  margin-bottom: 32px;
+  padding: 24px 56px 24px 24px;
+  background: var(--ice);
+
+  p {
+    max-width: 56ch;
+    margin-top: 6px;
+  }
+}
+
+/* The line steps the opposite way to the header, and is drawn the same way. */
+.footer-base {
+  --step: 20px;
+
+  position: relative;
+  isolation: isolate;
+  padding-block: calc(var(--step) + 8px) 12px;
+
+  &::before,
+  &::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: var(--black);
+    clip-path: polygon(
+      0 var(--step),
+      calc(60% - var(--step)) var(--step),
+      60% 0,
+      100% 0,
+      100% 100%,
+      0 100%
+    );
+    content: "";
+  }
+
+  &::after {
+    top: var(--rail);
+    background: var(--white);
+  }
+}
+
+@supports (clip-path: shape(from 0 0, line to 1px 1px, close)) {
+  .footer-base::before,
+  .footer-base::after {
+    clip-path: shape(
+      from 0 var(--step),
+      hline to calc(60% - var(--step) - 14px),
+      curve to calc(60% - var(--step) + 6px) calc(var(--step) - 6px) with
+        calc(60% - var(--step)) var(--step),
+      line to calc(60% - 6px) 6px,
+      curve to calc(60% + 14px) 0 with 60% 0,
+      hline to 100%,
+      vline to 100%,
+      hline to 0,
+      close
+    );
+  }
+}
+
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 32px;
+  font-size: var(--text-small);
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 22px;
+  }
+
+  .chip-link {
+    font-weight: 500;
+  }
+}

@@ -1,0 +1,113 @@
+/* A tinted block with its top right corner cut and a strip along the bottom. */
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--ice);
+}
+
+.strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-height: 48px;
+  margin-top: auto;
+  padding: 2px var(--strip-pad, 20px);
+  background: var(--cyan);
+  font-size: var(--text-small);
+  font-weight: 500;
+
+  li {
+    display: flex;
+    align-items: center;
+  }
+
+  li:not(:last-child)::after {
+    height: 14px;
+    margin-inline: 10px;
+    border-left: 1px solid var(--black);
+    content: "";
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+
+    &:focus-visible {
+      outline-offset: -6px;
+      box-shadow: none;
+    }
+  }
+}
+
+/* Small boxed chevron in front of a link. */
+.chip {
+  flex: none;
+  width: 16px;
+  height: 16px;
+
+  rect {
+    stroke: var(--pink);
+    stroke-width: 2;
+  }
+}
+
+.chip-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: var(--text-small);
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &:is(:hover, :focus-visible) .chip rect {
+    fill: var(--pink);
+  }
+}
+
+/* A picture printed in black and cyan. The full colour copy fades in on hover. */
+.tint {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #8fe6f1;
+
+  img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: top;
+    filter: grayscale(1) contrast(1.15);
+    mix-blend-mode: multiply;
+  }
+
+  .tint-color {
+    position: absolute;
+    inset: 0;
+    filter: none;
+    mix-blend-mode: normal;
+    opacity: 0;
+  }
+
+  /* Screen lines, as on a CRT. */
+  &::after {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      transparent 0 2px,
+      rgb(255 255 255 / 10%) 2px 3px
+    );
+    content: "";
+  }
+}

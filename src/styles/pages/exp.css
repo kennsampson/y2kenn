@@ -1,0 +1,135 @@
+/* The game fills the screen under the header. */
+.play {
+  display: flex;
+  flex-direction: column;
+  height: calc(100svh - var(--header));
+  min-height: 460px;
+  background: var(--black);
+  color: var(--white);
+}
+
+.play-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px var(--gutter);
+
+  h1 {
+    font-size: 1.25rem;
+    line-height: 1.2;
+  }
+
+  p {
+    display: none;
+    font-size: var(--text-small);
+  }
+
+  .btns {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 14px;
+    margin-left: auto;
+  }
+
+  .btn {
+    min-height: 44px;
+    padding: 8px 14px;
+  }
+
+  @media (width > 700px) {
+    flex-wrap: wrap;
+    gap: 4px 24px;
+
+    p {
+      display: block;
+    }
+
+    .btns {
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .btn {
+      padding-inline: 18px;
+    }
+  }
+}
+
+.play-skip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--text-small);
+  font-weight: 700;
+}
+
+.play-stage {
+  position: relative;
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  background: #0b0b14;
+  place-items: center;
+
+  iframe {
+    border: 0;
+
+    &:focus-visible {
+      outline-offset: -3px;
+      box-shadow: none;
+    }
+  }
+}
+
+/* The written version */
+.quest-grid {
+  --columns: minmax(0, 5fr) minmax(0, 6fr);
+  --gap: 48px;
+  --gap-wide: 72px;
+
+  h3 {
+    margin-top: 32px;
+  }
+
+  .spec-list {
+    margin-top: 12px;
+  }
+}
+
+.quests {
+  position: relative;
+
+  .progress-line {
+    top: 8px;
+    bottom: 76px;
+    left: 8px;
+  }
+
+  .btns {
+    padding-left: 44px;
+  }
+}
+
+.quest {
+  position: relative;
+  padding: 0 0 32px 44px;
+
+  h3 {
+    margin: 0 0 4px;
+  }
+}
+
+.quest-box {
+  position: absolute;
+  top: 5px;
+  left: 1px;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--black);
+  background: var(--cyan);
+}
+
+.quest-when {
+  color: var(--grey);
+  font-size: var(--text-small);
+}

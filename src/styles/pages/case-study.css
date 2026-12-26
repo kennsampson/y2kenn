@@ -1,0 +1,63 @@
+.case-hero {
+  --columns: minmax(0, 5fr) minmax(0, 7fr);
+
+  p {
+    max-width: 48ch;
+    margin-top: 14px;
+    font-size: var(--text-large);
+    line-height: var(--leading-large);
+  }
+
+  .spec-list {
+    --term: 72px;
+
+    margin: 24px 0;
+    font-size: var(--text-small);
+  }
+}
+
+.case-pair {
+  display: grid;
+  gap: 20px;
+
+  @media (width >= 600px) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.case-row {
+  --columns: minmax(0, 4fr) minmax(0, 8fr);
+  --gap: 12px;
+  --gap-wide: 28px 64px;
+
+  padding-block: clamp(36px, 4vw, 56px);
+
+  & + & {
+    border-top: var(--hairline);
+  }
+
+  p {
+    max-width: 62ch;
+  }
+
+  p + p {
+    margin-top: 0.8em;
+  }
+
+  .btn {
+    margin-top: 20px;
+  }
+
+  .browser,
+  .case-pair {
+    margin-top: 12px;
+  }
+
+  @media (width >= 900px) {
+    .browser,
+    .case-pair {
+      grid-column: 2;
+      margin-top: 0;
+    }
+  }
+}

@@ -1,0 +1,93 @@
+.feature-info {
+  display: grid;
+  gap: 16px;
+  margin-block: 24px var(--section);
+
+  p {
+    max-width: 58ch;
+  }
+
+  @media (width >= 900px) {
+    grid-template-columns: 3fr 6fr auto;
+    align-items: start;
+    gap: 16px 32px;
+  }
+}
+
+.builds {
+  --columns: repeat(3, minmax(0, 1fr));
+  --gap: 20px;
+  --gap-wide: 20px;
+
+  padding-block: var(--section);
+}
+
+.builds-title {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+}
+
+/* All three pictures share a height, so the text lines up. */
+.builds .build {
+  > img,
+  > svg {
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  > div {
+    margin-top: 0;
+    padding-bottom: 36px;
+  }
+}
+
+.private-note {
+  display: grid;
+  gap: 16px;
+  margin-top: 12px;
+  justify-items: start;
+
+  p {
+    max-width: 60ch;
+  }
+
+  @media (width >= 900px) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Sites from earlier jobs */
+.earlier {
+  padding-bottom: var(--section);
+
+  ul {
+    display: grid;
+    gap: 20px;
+
+    @media (width >= 900px) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .browser {
+    margin-inline: 20px;
+
+    img {
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: top;
+    }
+  }
+}
+
+.earlier-info {
+  padding: 14px 48px 14px 20px;
+
+  p {
+    font-size: var(--text-small);
+  }
+}
+
+.earlier-lede {
+  padding: 14px 20px 20px;
+}

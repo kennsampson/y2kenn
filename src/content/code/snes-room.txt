@@ -1,0 +1,25 @@
+  async loadModel({ modelPath, position, rotation, scale, processCallback }) {
+    await this.loadObject.load(this.settings.models[modelPath], (gltf) => {
+      const model = gltf.scene;
+      model.position.set(position.x, position.y, position.z);
+      if (typeof rotation === 'number') {
+        model.rotation.y = rotation;
+      } else {
+        model.rotation.set(rotation.x, rotation.y, rotation.z);
+      }
+      model.scale.set(scale, scale, scale);
+      model.traverse((child) => {
+        if (child.isMesh) {
+          child.castShadow = true;
+          child.receiveShadow = true;
+        }
+      });
+      if (processCallback) {
+        processCallback(model);
+      }
+
+      this.objects.add(model);
+
+      return model;
+    });
+  }

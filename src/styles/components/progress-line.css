@@ -1,0 +1,16 @@
+/* A line that GSAP fills as you scroll. */
+.progress-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 14px;
+  width: var(--rail);
+  background: var(--grey-light);
+
+  i {
+    display: block;
+    height: 100%;
+    background: var(--pink);
+    transform-origin: 50% 0;
+  }
+}

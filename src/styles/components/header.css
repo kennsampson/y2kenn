@@ -1,0 +1,243 @@
+/*
+ * The bottom edge is one line that steps up at 45 degrees after the logo.
+ * The marker for the current page rides along it.
+ */
+.site-header {
+  --step: var(--header-step);
+  --tab: calc(var(--edge) + 176px);
+
+  position: sticky;
+  z-index: 50;
+  top: 0;
+  height: var(--header);
+
+  /* The same shape twice, black then white, leaves the line. */
+  &::before,
+  &::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: var(--black);
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% calc(100% - var(--step)),
+      calc(var(--tab) + var(--step)) calc(100% - var(--step)),
+      var(--tab) 100%,
+      0 100%
+    );
+    content: "";
+  }
+
+  &::after {
+    bottom: var(--rail);
+    background: var(--white);
+  }
+
+  @media (width >= 1000px) {
+    --tab: calc(var(--edge) + 200px);
+  }
+}
+
+@supports (clip-path: shape(from 0 0, line to 1px 1px, close)) {
+  .site-header::before,
+  .site-header::after {
+    clip-path: shape(
+      from 0 0,
+      hline to 100%,
+      vline to calc(100% - var(--step)),
+      hline to calc(var(--tab) + var(--step) + 14px),
+      curve to calc(var(--tab) + var(--step) - 5px)
+        calc(100% - var(--step) + 5px) with calc(var(--tab) + var(--step))
+        calc(100% - var(--step)),
+      line to calc(var(--tab) + 5px) calc(100% - 5px),
+      curve to calc(var(--tab) - 14px) 100% with var(--tab) 100%,
+      hline to 0,
+      close
+    );
+  }
+}
+
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  height: 100%;
+}
+
+.logo {
+  display: flex;
+  flex: none;
+  align-items: center;
+
+  img {
+    width: 160px;
+  }
+}
+
+.header-tools {
+  display: flex;
+  align-items: center;
+  height: calc(100% - var(--step));
+}
+
+.motion-toggle,
+.menu-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px;
+  border: 0;
+  background: none;
+  font-size: var(--text-small);
+  font-weight: 500;
+}
+
+.motion-toggle svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Icon only until there is room for the words. Screen readers always get them. */
+.motion-word {
+  @media (width < 1200px) {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+}
+
+.menu-toggle {
+  @media (width >= 1000px) {
+    display: none;
+  }
+
+  svg {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+.nav {
+  position: relative;
+  display: none;
+  height: calc(100% - var(--step));
+  margin-left: auto;
+
+  @media (width >= 1000px) {
+    display: block;
+  }
+
+  ul {
+    display: flex;
+    height: 100%;
+  }
+
+  a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 100%;
+    gap: 7px;
+    padding: 0 12px;
+    font-size: var(--text-small);
+    font-weight: 500;
+    text-decoration: none;
+
+    &:focus-visible {
+      outline-offset: -8px;
+      box-shadow: none;
+    }
+  }
+}
+
+.nav-marker {
+  position: absolute;
+  bottom: -5px;
+  left: -6px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--black);
+  background: var(--pink);
+  transform: rotate(45deg);
+
+  [data-motion="off"] & {
+    display: none;
+  }
+}
+
+.site-header .chip {
+  width: 14px;
+  height: 14px;
+}
+
+/* With motion off the marker sits still under the current page. */
+[data-motion="off"] .nav a {
+  &[aria-current]::after {
+    position: absolute;
+    bottom: -5px;
+    left: calc(50% - 6px);
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--black);
+    background: var(--pink);
+    content: "";
+    transform: rotate(45deg);
+  }
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.menu {
+  position: fixed;
+  z-index: -2;
+  overflow: auto;
+  inset: calc(var(--header) - var(--step)) 0 0;
+  padding: 40px var(--gutter) 24px;
+  background: var(--black);
+  color: var(--white);
+
+  @media (width >= 1000px) {
+    display: none;
+  }
+
+  li {
+    border-bottom: 1px solid rgb(255 255 255 / 30%);
+  }
+
+  .chip rect {
+    fill: var(--white);
+  }
+
+  .chip path {
+    stroke: var(--black);
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 0;
+    font-size: 1.25rem;
+    font-weight: 500;
+    text-decoration: none;
+
+    &[aria-current] {
+      color: var(--pink);
+      text-decoration: underline;
+      text-underline-offset: 6px;
+    }
+  }
+}
+
+/* The current page has a filled chip. */
+.nav a[aria-current] .chip rect {
+  fill: var(--pink);
+}

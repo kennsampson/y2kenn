@@ -1,0 +1,11 @@
+.not-found {
+  .wrap {
+    display: grid;
+    gap: 16px;
+    justify-items: start;
+  }
+
+  img {
+    width: min(60%, 220px);
+  }
+}

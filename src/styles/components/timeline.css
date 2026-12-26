@@ -1,0 +1,146 @@
+/*
+ * The year card sticks beside the roles, or above them on small screens. With
+ * motion off it is hidden, and each role still shows its dates.
+ */
+.timeline {
+  @media (width >= 900px) {
+    [data-motion="on"] & {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 56px;
+      align-items: start;
+    }
+  }
+}
+
+.timeline-panel {
+  position: sticky;
+  z-index: 5;
+  top: var(--header);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 20px;
+
+  [data-motion="off"] & {
+    display: none;
+  }
+
+  @media (width >= 900px) {
+    top: calc(var(--header) + 32px);
+    display: block;
+    padding: 24px 24px 40px;
+  }
+}
+
+.timeline-year {
+  display: flex;
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  line-height: 1.1;
+
+  @media (width >= 900px) {
+    font-size: 2.75rem;
+  }
+}
+
+/* Each digit is a strip of 0 to 9 that GSAP moves behind a one-digit window. */
+.digit-window {
+  overflow: hidden;
+  height: 1.1em;
+}
+
+.digit-strip {
+  display: block;
+
+  b {
+    display: block;
+    height: 1.1em;
+    font-weight: inherit;
+  }
+}
+
+.company-window {
+  overflow: hidden;
+  height: 1.3em;
+  font-weight: 500;
+  line-height: 1.3;
+
+  @media (width >= 900px) {
+    margin-top: 6px;
+    font-size: 1.125rem;
+  }
+}
+
+.company-strip > span {
+  display: block;
+  height: 1.3em;
+  white-space: nowrap;
+}
+
+.roles {
+  position: relative;
+
+  .progress-line {
+    left: 8px;
+  }
+}
+
+.role {
+  position: relative;
+  padding: 4px 0 56px 44px;
+
+  &:last-child {
+    padding-bottom: 8px;
+  }
+
+  h3 {
+    margin: 2px 0 10px;
+    font-size: 1.375rem;
+
+    span {
+      display: block;
+      font-size: 1rem;
+      font-weight: 500;
+    }
+  }
+
+  ul {
+    display: grid;
+    gap: 8px;
+    max-width: 64ch;
+    margin-top: 14px;
+  }
+
+  li {
+    padding-left: 18px;
+    background: linear-gradient(var(--black), var(--black)) 0 0.75em / 8px 2px
+      no-repeat;
+  }
+
+  @media (width >= 900px) {
+    [data-motion="on"] & {
+      min-height: 260px;
+    }
+  }
+}
+
+.role-node {
+  position: absolute;
+  top: 9px;
+  left: 1px;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--black);
+  transform: rotate(45deg);
+}
+
+.role-when {
+  color: var(--grey);
+  font-size: var(--text-small);
+}
+
+.role-lede {
+  max-width: 60ch;
+}

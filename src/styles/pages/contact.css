@@ -1,0 +1,48 @@
+.contact {
+  p {
+    max-width: 46ch;
+    margin: 12px 0 20px;
+    font-size: var(--text-large);
+    line-height: var(--leading-large);
+  }
+
+  .copy-note {
+    min-height: 1.5em;
+    margin: 10px 0 0;
+    font-size: var(--text-small);
+    font-weight: 600;
+  }
+}
+
+.contact-panel {
+  --columns: minmax(0, 7fr) minmax(0, 4fr);
+  --gap: 24px;
+
+  padding-bottom: 0;
+
+  @media (width >= 900px) {
+    > div {
+      align-self: center;
+      padding-bottom: 40px;
+    }
+  }
+}
+
+.contact-email {
+  display: inline-block;
+  margin-bottom: 24px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.contact-fox {
+  align-self: end;
+  width: min(60%, 280px);
+  margin-inline: auto;
+
+  @media (width >= 900px) {
+    width: 100%;
+    max-width: 340px;
+  }
+}

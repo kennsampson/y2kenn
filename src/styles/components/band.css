@@ -1,0 +1,65 @@
+/* The tinted block behind each page heading. It tucks in under the header line. */
+.band {
+  position: relative;
+  margin-top: calc(var(--header-step) * -1);
+  margin-bottom: clamp(28px, 3vw, 44px);
+}
+
+.band-shape {
+  position: absolute;
+  overflow: hidden;
+  inset: 0 var(--edge) 0 0;
+  background: var(--ice);
+}
+
+.band-pink .band-shape {
+  background: var(--pink);
+}
+
+.band-content {
+  position: relative;
+  padding-block: calc(var(--header-step) + clamp(24px, 3vw, 40px))
+    clamp(28px, 3vw, 40px);
+  padding-right: calc(var(--gutter) + 24px);
+}
+
+/* Tone on tone dot screen that fades out behind the text. */
+.dots {
+  position: absolute;
+  top: 0;
+  right: 0;
+  max-width: none;
+  fill: #b9eff7;
+  mask-image: linear-gradient(to left, #000 25%, transparent 90%);
+
+  :is(.hero, .band-pink) & {
+    fill: #ff57b4;
+  }
+
+  /* On small screens the text fills the width, so the dots stay at the bottom. */
+  @media (width < 768px) {
+    top: auto;
+    bottom: 0;
+    mask-image: linear-gradient(to bottom, transparent 50%, #000 90%);
+  }
+}
+
+/* Section heading on a tinted bar, with room for a link on the right. */
+.bar {
+  --cut: 20px;
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 24px;
+  min-height: 48px;
+  margin-bottom: 20px;
+  padding: 4px 40px 4px 18px;
+  background: var(--ice);
+
+  h2 {
+    padding-block: 8px;
+    font-size: 1.25rem;
+  }
+}

@@ -1,0 +1,89 @@
+.about-head {
+  --columns: 7fr 4fr;
+  --gap: 24px;
+  --gap-wide: 14px 64px;
+
+  @media (width >= 900px) {
+    grid-template-rows: auto 1fr;
+  }
+}
+
+.about-copy {
+  display: grid;
+  gap: 0.8em;
+  max-width: 60ch;
+  font-size: var(--text-large);
+  line-height: var(--leading-large);
+}
+
+.about-fox {
+  width: min(70%, 300px);
+
+  @media (width >= 900px) {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    place-self: end;
+  }
+}
+
+.duties-intro {
+  max-width: 70ch;
+  margin-bottom: 28px;
+  padding-left: 18px;
+}
+
+/* How I lead: one line, and everything that branches off it */
+.duties {
+  position: relative;
+
+  .progress-line {
+    left: 0;
+  }
+
+  ul {
+    display: grid;
+    gap: 24px;
+  }
+}
+
+.duty {
+  position: relative;
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 4px 20px;
+  align-items: center;
+  min-height: 72px;
+  padding-left: 64px;
+
+  p {
+    grid-column: 2;
+    max-width: 60ch;
+  }
+
+  @media (width >= 900px) {
+    grid-template-columns: 56px 220px 1fr;
+
+    p {
+      grid-column: 3;
+    }
+  }
+}
+
+.duty-branch {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  width: 60px;
+  overflow: visible;
+}
+
+.duty-icon {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+
+  @media (width >= 900px) {
+    width: 56px;
+    height: 56px;
+  }
+}

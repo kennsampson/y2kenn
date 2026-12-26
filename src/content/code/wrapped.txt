@@ -1,0 +1,48 @@
+export function parsePlist(xml) {
+  const re = /<(\/?)([a-zA-Z]+)(\s*\/)?>|<\?[^>]*\?>|<!(?:DOCTYPE|--)[^>]*>/g;
+  const stack = []; // frames: { type: 'dict'|'array', value, key }
+  let root;
+  let textStart = 0;
+
+  const push = (val) => {
+    const top = stack[stack.length - 1];
+    if (!top) return void (root = val);
+    if (top.type === "array") top.value.push(val);
+    else {
+      top.value[top.key] = val;
+      top.key = null;
+    }
+  };
+
+  let m;
+  while ((m = re.exec(xml))) {
+    const [, close, tag, selfClose] = m;
+    if (!tag) continue; // prolog / doctype / comment
+    if (selfClose) {
+      if (tag === "true") push(true);
+      else if (tag === "false") push(false);
+      else if (tag === "dict") push({});
+      else if (tag === "array") push([]);
+      else if (tag === "string") push("");
+    } else if (!close) {
+      if (tag === "dict" || tag === "array") stack.push({ type: tag, value: tag === "dict" ? {} : [], key: null });
+      textStart = re.lastIndex;
+    } else {
+      if (tag === "dict" || tag === "array") {
+        push(stack.pop().value);
+      } else {
+        const raw = xml.slice(textStart, m.index);
+        switch (tag) {
+          case "key": stack[stack.length - 1].key = decode(raw); break;
+          case "string": push(decode(raw)); break;
+          case "integer": push(Number(raw)); break;
+          case "real": push(parseFloat(raw)); break;
+          case "date": push(raw); break; // keep ISO string
+          case "data": push(raw.replace(/\s+/g, "")); break;
+          default: break; // plist wrapper
+        }
+      }
+    }
+  }
+  return root;
+}
